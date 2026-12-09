@@ -54,10 +54,15 @@ def fit_with_early_stopping(
     y_val: pd.Series | None = None,
     early_stopping_rounds: int | None = None,
     sampler=None,
+    monotone: dict[str, int] | None = None,
+    monotone_method: str = "intermediate",
 ) -> Pipeline:
     """Fit preprocessing on train only, then the model (with optional early stopping on val)."""
     pre, model = pipe[:-1], pipe[-1]
     Xt = pre.fit_transform(X_tr, y_tr)
+    if monotone:
+        vector = monotone_vector(list(pre[-1].get_feature_names_out()), monotone)
+        model.set_params(monotone_constraints=vector, monotone_constraints_method=monotone_method)
     yt = np.asarray(y_tr)
     if sampler is not None:
         Xt, yt = sampler.fit_resample(Xt, yt)
@@ -88,6 +93,17 @@ def fit_with_early_stopping(
     else:
         model.fit(Xt, yt)
     return pipe
+
+
+def monotone_vector(feature_names: list[str], constraints: dict[str, int]) -> list[int]:
+    """Per-column LightGBM monotone constraints; only plain numeric columns can be constrained."""
+    unknown = set(constraints) - {n.removeprefix("num__") for n in feature_names}
+    if unknown:
+        raise ValueError(f"monotone constraints for unknown features: {sorted(unknown)}")
+    return [
+        constraints.get(n.removeprefix("num__"), 0) if n.startswith("num__") else 0
+        for n in feature_names
+    ]
 
 
 def make_pipeline(model, X: pd.DataFrame, feature_set: str, scale: bool) -> Pipeline:

@@ -39,29 +39,29 @@
     "brier": 0.06584259798650578
   },
   "serving_model": {
-    "roc_auc": 0.7722437484346975,
-    "pr_auc": 0.2677047490570409,
-    "ks": 0.40714028857117573,
-    "brier": 0.0667674879752437
+    "roc_auc": 0.7710582918091466,
+    "pr_auc": 0.26412844453086787,
+    "ks": 0.40782470273405713,
+    "brier": 0.06691932473428487
   },
   "serving_ci_95": {
     "roc_auc": {
-      "point": 0.7722437484346975,
-      "lower": 0.764483949375325,
-      "upper": 0.7794903482749664
+      "point": 0.7710582918091466,
+      "lower": 0.7637791252772255,
+      "upper": 0.7783240122112745
     },
     "pr_auc": {
-      "point": 0.2677047490570409,
-      "lower": 0.255360916188374,
-      "upper": 0.28210917674428715
+      "point": 0.26412844453086787,
+      "lower": 0.2521380066464049,
+      "upper": 0.2780997219501389
     },
     "ks": {
-      "point": 0.40714028857117573,
-      "lower": 0.3944457816502116,
-      "upper": 0.4241752970736217
+      "point": 0.40782470273405713,
+      "lower": 0.3956717223899061,
+      "upper": 0.4249982818487861
     }
   },
-  "auc_drop": 0.012459586475664697,
+  "auc_drop": 0.013645043101215504,
   "serving_threshold": {
     "t_star": 0.16,
     "band_low": 0.11,
@@ -69,5 +69,16 @@
     "c_fn": 5.0,
     "c_fp": 1.0
   },
-  "serving_best_iteration": 1924
+  "serving_best_iteration": 1463,
+  "monotone_constraints": {
+    "AMT_INCOME_TOTAL": -1,
+    "CREDIT_INCOME_RATIO": 1,
+    "ANNUITY_INCOME_RATIO": 1,
+    "EXT_SOURCE_1": -1,
+    "EXT_SOURCE_2": -1,
+    "EXT_SOURCE_3": -1,
+    "EXT_SOURCE_MEAN": -1,
+    "EXT_SOURCE_MIN": -1,
+    "EXT_SOURCE_PROD": -1
+  }
 }

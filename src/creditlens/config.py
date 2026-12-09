@@ -114,6 +114,8 @@ class TrainConfig(BaseModel):
     drop_cols: list[str] = Field(default_factory=list)
     models: dict[str, dict] = Field(default_factory=dict)
     serving_exclude_cols: list[str] = Field(default_factory=list)
+    serving_monotone_constraints: dict[str, int] = Field(default_factory=dict)
+    monotone_constraints_method: str = "intermediate"
 
 
 class Config(BaseModel):

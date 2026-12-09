@@ -54,3 +54,17 @@ models:
 # costs 0.0007 VAL AUC and lifts the female/male approval ratio from 0.81 to 0.88
 # (reports/metrics/fairness_summary.json).
 serving_exclude_cols: [CODE_GENDER]
+# Monotone constraints for the serving model (+1 = risk can only rise with the feature, -1 = only fall).
+# Without them the model learned that doubling income raises PD for ~59% of applicants (the data has an
+# inverted-U between income / credit-to-income and default), which a lender cannot defend.
+serving_monotone_constraints:
+  AMT_INCOME_TOTAL: -1
+  CREDIT_INCOME_RATIO: 1
+  ANNUITY_INCOME_RATIO: 1
+  EXT_SOURCE_1: -1
+  EXT_SOURCE_2: -1
+  EXT_SOURCE_3: -1
+  EXT_SOURCE_MEAN: -1
+  EXT_SOURCE_MIN: -1
+  EXT_SOURCE_PROD: -1
+monotone_constraints_method: intermediate

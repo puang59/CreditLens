@@ -92,6 +92,23 @@ def example_request(schema: list[dict]) -> dict:
     return example
 
 
+def monotonicity_check(pipe, X: pd.DataFrame, y: pd.Series) -> dict:
+    """AUC/Brier plus how often PD rises when income doubles or EXT_SOURCE_2 improves."""
+    from creditlens.models.metrics import compute_metrics
+
+    p = pipe.predict_proba(X)[:, 1]
+    m = compute_metrics(y, p)
+    out = {"roc_auc": m["roc_auc"], "pr_auc": m["pr_auc"], "brier": m["brier"]}
+    if "AMT_INCOME_TOTAL" in X:
+        q = pipe.predict_proba(X.assign(AMT_INCOME_TOTAL=X["AMT_INCOME_TOTAL"] * 2))[:, 1]
+        out["income_x2_share_pd_up"] = float(np.mean(q > p + 1e-12))
+    if "EXT_SOURCE_2" in X:
+        bumped = X.assign(EXT_SOURCE_2=(X["EXT_SOURCE_2"] + 0.2).clip(upper=1.0))
+        q = pipe.predict_proba(bumped)[:, 1]
+        out["ext_source_2_plus_0.2_share_pd_up"] = float(np.mean(q > p + 1e-12))
+    return out
+
+
 def git_sha() -> str:
     """Current git commit, or 'unknown' outside a repository."""
     try:
@@ -150,13 +167,35 @@ def main() -> dict:  # pragma: no cover - orchestration (trains, scores TEST, wr
     (X_a, y_a), (X_b, y_b) = halves["A"], halves["B"]
     num, cat = infer_columns(X_tr[cols])
     best = read_json(art / "best_params.json")["params"]
-    model = LGBMClassifier(
-        n_estimators=MAX_ROUNDS, random_state=rs, n_jobs=-1, verbose=-1, **to_sklearn_params(best)
-    )
-    pipe = build_full_pipeline(model, num, cat, scale=False)
-    fit_with_early_stopping(
-        pipe, X_tr[cols], y_tr, X_val[cols], y_val, cfg.train.early_stopping_rounds
-    )
+    monotone = cfg.train.serving_monotone_constraints
+
+    def train(constraints: dict[str, int] | None):
+        model = LGBMClassifier(
+            n_estimators=MAX_ROUNDS,
+            random_state=rs,
+            n_jobs=-1,
+            verbose=-1,
+            **to_sklearn_params(best),
+        )
+        pipe = build_full_pipeline(model, num, cat, scale=False)
+        return fit_with_early_stopping(
+            pipe,
+            X_tr[cols],
+            y_tr,
+            X_val[cols],
+            y_val,
+            cfg.train.early_stopping_rounds,
+            monotone=constraints,
+            monotone_method=cfg.train.monotone_constraints_method,
+        )
+
+    pipe = train(monotone or None)
+    # Ablation on VAL half B only: what do the monotone constraints cost, and what do they fix?
+    ablation = {"served": monotonicity_check(pipe, X_b[cols], y_b), "constraints": monotone}
+    if monotone:
+        ablation["unconstrained"] = monotonicity_check(train(None), X_b[cols], y_b)
+    write_json(ablation, cfg.paths.metrics / "monotone_ablation.json")
+    logger.info("Monotone ablation on VAL-B: %s", ablation)
     serving = calibrate_pipeline(pipe, X_a[cols], y_a, selected_method(cfg))
 
     biz = cfg.business
@@ -187,6 +226,7 @@ def main() -> dict:  # pragma: no cover - orchestration (trains, scores TEST, wr
         "auc_drop": full["metrics_calibrated"]["roc_auc"] - serving_metrics["roc_auc"],
         "serving_threshold": threshold,
         "serving_best_iteration": best_iteration(pipe[-1]),
+        "monotone_constraints": monotone,
     }
     write_json(tradeoff, cfg.paths.metrics / "serving_tradeoff.json")
 
@@ -227,6 +267,7 @@ def main() -> dict:  # pragma: no cover - orchestration (trains, scores TEST, wr
             "serving_model_auc": tradeoff["serving_model"]["roc_auc"],
             "auc_drop": tradeoff["auc_drop"],
         },
+        "monotone_constraints": monotone,
         "explainer": "lightgbm pred_contrib (TreeSHAP, log-odds of the uncalibrated booster)",
     }
     write_json(metadata, art / "metadata.json")

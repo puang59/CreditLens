@@ -1,7 +1,7 @@
 {
-  "model_version": "creditlens-serving:1",
-  "trained_at": "2026-12-09T05:36:59+00:00",
-  "git_sha": "db1abe0",
+  "model_version": "creditlens-serving:2",
+  "trained_at": "2026-12-09T05:42:34+00:00",
+  "git_sha": "a64ff9c",
   "input_schema": [
     {
       "name": "EXT_SOURCE_1",
@@ -457,36 +457,47 @@
     "c_fp": 1.0
   },
   "test_metrics": {
-    "roc_auc": 0.7722437484346975,
-    "pr_auc": 0.2677047490570409,
-    "gini": 0.5444874968693949,
-    "ks": 0.40714028857117573,
-    "brier": 0.0667674879752437,
-    "log_loss": 0.2415056825462498,
+    "roc_auc": 0.7710582918091466,
+    "pr_auc": 0.26412844453086787,
+    "gini": 0.5421165836182933,
+    "ks": 0.40782470273405713,
+    "brier": 0.06691932473428487,
+    "log_loss": 0.2420641237495604,
     "positive_rate": 0.08073362672621241,
-    "mean_pd": 0.07992622073910889,
+    "mean_pd": 0.08032478122366814,
     "ci_95": {
       "roc_auc": {
-        "point": 0.7722437484346975,
-        "lower": 0.764483949375325,
-        "upper": 0.7794903482749664
+        "point": 0.7710582918091466,
+        "lower": 0.7637791252772255,
+        "upper": 0.7783240122112745
       },
       "pr_auc": {
-        "point": 0.2677047490570409,
-        "lower": 0.255360916188374,
-        "upper": 0.28210917674428715
+        "point": 0.26412844453086787,
+        "lower": 0.2521380066464049,
+        "upper": 0.2780997219501389
       },
       "ks": {
-        "point": 0.40714028857117573,
-        "lower": 0.3944457816502116,
-        "upper": 0.4241752970736217
+        "point": 0.40782470273405713,
+        "lower": 0.3956717223899061,
+        "upper": 0.4249982818487861
       }
     }
   },
   "serving_tradeoff": {
     "full_model_auc": 0.7847033349103621,
-    "serving_model_auc": 0.7722437484346975,
-    "auc_drop": 0.012459586475664697
+    "serving_model_auc": 0.7710582918091466,
+    "auc_drop": 0.013645043101215504
+  },
+  "monotone_constraints": {
+    "AMT_INCOME_TOTAL": -1,
+    "CREDIT_INCOME_RATIO": 1,
+    "ANNUITY_INCOME_RATIO": 1,
+    "EXT_SOURCE_1": -1,
+    "EXT_SOURCE_2": -1,
+    "EXT_SOURCE_3": -1,
+    "EXT_SOURCE_MEAN": -1,
+    "EXT_SOURCE_MIN": -1,
+    "EXT_SOURCE_PROD": -1
   },
   "explainer": "lightgbm pred_contrib (TreeSHAP, log-odds of the uncalibrated booster)"
 }

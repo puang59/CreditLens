@@ -235,3 +235,24 @@ def test_json_roundtrip(tmp_path):
     write_json({"x": np.float32(1.5)}, path)
     assert read_json(path) == {"x": 1.5}
     assert path.read_text().endswith("\n")
+
+
+def test_monotone_vector_maps_numeric_columns_only():
+    from creditlens.models.common import monotone_vector
+
+    names = ["num__AMT_INCOME_TOTAL", "num__missingindicator_EXT_SOURCE_1", "cat__X_a", "num__B"]
+    assert monotone_vector(names, {"AMT_INCOME_TOTAL": -1, "B": 1}) == [-1, 0, 0, 1]
+    with pytest.raises(ValueError, match="TYPO"):
+        monotone_vector(names, {"TYPO": 1})
+
+
+def test_monotone_constraint_is_respected(data):
+    model = LGBMClassifier(n_estimators=60, verbose=-1, random_state=0)
+    pipe = make_pipeline(model, data["X_tr"], "full", scale=False)
+    # income also feeds the two ratio features, so all three need a direction
+    monotone = {"AMT_INCOME_TOTAL": -1, "CREDIT_INCOME_RATIO": 1, "ANNUITY_INCOME_RATIO": 1}
+    fit_with_early_stopping(pipe, data["X_tr"], data["y_tr"], monotone=monotone)
+    X = data["X_val"]
+    base = pipe.predict_proba(X)[:, 1]
+    richer = pipe.predict_proba(X.assign(AMT_INCOME_TOTAL=X["AMT_INCOME_TOTAL"] * 3))[:, 1]
+    assert np.all(richer <= base + 1e-12)

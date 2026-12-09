@@ -1,0 +1,27 @@
+{
+  "served": {
+    "roc_auc": 0.767775783836879,
+    "pr_auc": 0.24695766011904602,
+    "brier": 0.06768517434620559,
+    "income_x2_share_pd_up": 0.0,
+    "ext_source_2_plus_0.2_share_pd_up": 0.0026449291072280275
+  },
+  "constraints": {
+    "AMT_INCOME_TOTAL": -1,
+    "CREDIT_INCOME_RATIO": 1,
+    "ANNUITY_INCOME_RATIO": 1,
+    "EXT_SOURCE_1": -1,
+    "EXT_SOURCE_2": -1,
+    "EXT_SOURCE_3": -1,
+    "EXT_SOURCE_MEAN": -1,
+    "EXT_SOURCE_MIN": -1,
+    "EXT_SOURCE_PROD": -1
+  },
+  "unconstrained": {
+    "roc_auc": 0.768657680912139,
+    "pr_auc": 0.2472225598482921,
+    "brier": 0.06758837263329322,
+    "income_x2_share_pd_up": 0.5827949529549495,
+    "ext_source_2_plus_0.2_share_pd_up": 0.017040280969518276
+  }
+}
