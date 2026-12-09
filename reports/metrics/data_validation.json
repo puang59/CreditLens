@@ -1,0 +1,75 @@
+{
+  "tables": {
+    "application_train": {
+      "rows": 307511,
+      "cols": 122,
+      "overall_null_pct": 24.4,
+      "cols_with_nulls": 64,
+      "top_null_pct": {
+        "COMMONAREA_MEDI": 69.87,
+        "COMMONAREA_AVG": 69.87,
+        "COMMONAREA_MODE": 69.87,
+        "NONLIVINGAPARTMENTS_MODE": 69.43,
+        "NONLIVINGAPARTMENTS_AVG": 69.43,
+        "NONLIVINGAPARTMENTS_MEDI": 69.43,
+        "FONDKAPREMONT_MODE": 68.39,
+        "LIVINGAPARTMENTS_MODE": 68.35,
+        "LIVINGAPARTMENTS_AVG": 68.35,
+        "LIVINGAPARTMENTS_MEDI": 68.35
+      }
+    },
+    "bureau": {
+      "rows": 1716428,
+      "cols": 17,
+      "overall_null_pct": 13.5,
+      "cols_with_nulls": 6,
+      "top_null_pct": {
+        "AMT_ANNUITY": 71.47,
+        "AMT_CREDIT_MAX_OVERDUE": 65.51,
+        "DAYS_ENDDATE_FACT": 36.92,
+        "AMT_CREDIT_SUM_LIMIT": 34.48,
+        "AMT_CREDIT_SUM_DEBT": 15.01,
+        "DAYS_CREDIT_ENDDATE": 6.15,
+        "CREDIT_ACTIVE": 0.0,
+        "CREDIT_CURRENCY": 0.0,
+        "DAYS_CREDIT": 0.0,
+        "CREDIT_DAY_OVERDUE": 0.0
+      }
+    },
+    "previous_application": {
+      "rows": 1670214,
+      "cols": 37,
+      "overall_null_pct": 17.98,
+      "cols_with_nulls": 15,
+      "top_null_pct": {
+        "RATE_INTEREST_PRIVILEGED": 99.64,
+        "RATE_INTEREST_PRIMARY": 99.64,
+        "RATE_DOWN_PAYMENT": 53.64,
+        "AMT_DOWN_PAYMENT": 53.64,
+        "NAME_TYPE_SUITE": 49.12,
+        "NFLAG_INSURED_ON_APPROVAL": 40.3,
+        "DAYS_FIRST_DRAWING": 40.3,
+        "DAYS_FIRST_DUE": 40.3,
+        "DAYS_LAST_DUE_1ST_VERSION": 40.3,
+        "DAYS_LAST_DUE": 40.3
+      }
+    },
+    "installments_payments": {
+      "rows": 13605401,
+      "cols": 8,
+      "overall_null_pct": 0.01,
+      "cols_with_nulls": 2,
+      "top_null_pct": {
+        "DAYS_ENTRY_PAYMENT": 0.02,
+        "AMT_PAYMENT": 0.02,
+        "SK_ID_PREV": 0.0,
+        "SK_ID_CURR": 0.0,
+        "NUM_INSTALMENT_VERSION": 0.0,
+        "NUM_INSTALMENT_NUMBER": 0.0,
+        "DAYS_INSTALMENT": 0.0,
+        "AMT_INSTALMENT": 0.0
+      }
+    }
+  },
+  "target_rate": 0.08073
+}

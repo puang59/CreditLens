@@ -6,8 +6,10 @@ setup:
 	pip install -r requirements-dev.txt && pip install -e . && pre-commit install
 
 download:
-	kaggle competitions download -c home-credit-default-risk -p data/raw
-	cd data/raw && unzip -o home-credit-default-risk.zip application_train.csv bureau.csv previous_application.csv installments_payments.csv && rm -f home-credit-default-risk.zip
+	for f in application_train bureau previous_application installments_payments; do \
+		kaggle competitions download -c home-credit-default-risk -f $$f.csv -p data/raw -q || exit 1; \
+	done
+	cd data/raw && for z in *.zip; do [ -f "$$z" ] && unzip -o -q "$$z" && rm "$$z"; done; true
 
 data:
 	$(PY) -m creditlens.data.ingest && $(PY) -m creditlens.data.validate && $(PY) -m creditlens.data.split

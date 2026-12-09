@@ -76,6 +76,7 @@ class DataConfig(BaseModel):
     split: SplitConfig
     target: str
     id_col: str
+    exclude_values: dict[str, list[str]] = Field(default_factory=dict)
     kaggle_competition: str
     tables: list[str]
 
@@ -109,6 +110,8 @@ class TrainConfig(BaseModel):
     quality_gate_min_auc: float
     mlflow: MlflowConfig
     drop_cols: list[str] = Field(default_factory=list)
+    models: dict[str, dict] = Field(default_factory=dict)
+    serving_exclude_cols: list[str] = Field(default_factory=list)
 
 
 class Config(BaseModel):

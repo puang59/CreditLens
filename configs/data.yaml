@@ -9,6 +9,9 @@ paths:
 split: {train: 0.70, val: 0.15, test: 0.15}
 target: TARGET
 id_col: SK_ID_CURR
+# Rows removed before splitting (decided in EDA): CODE_GENDER='XNA' is 4 rows with no usable gender value
+exclude_values:
+  CODE_GENDER: [XNA]
 kaggle_competition: home-credit-default-risk
 tables:
   - application_train

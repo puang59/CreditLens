@@ -3,7 +3,6 @@
 # Data / SQL
 pyarrow==26.0.1
 duckdb==2.0.1
-pandera==0.36.0
 
 # Modelling
 xgboost==3.2.0
