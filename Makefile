@@ -39,7 +39,7 @@ ui:
 	streamlit run app/streamlit_app.py
 
 mlflow-ui:
-	mlflow ui --backend-store-uri sqlite:///mlflow.db
+	mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5001
 
 lint:
 	ruff check . && black --check .

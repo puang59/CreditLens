@@ -1,0 +1,35 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    image: creditlens-api:local
+    ports: ["8080:8080"]
+    environment:
+      LOG_LEVEL: INFO
+      CORS_ORIGINS: http://localhost:8501
+    volumes:
+      - ./logs:/app/logs
+
+  ui:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.ui
+    image: creditlens-ui:local
+    ports: ["8501:8501"]
+    environment:
+      API_URL: http://api:8080
+    depends_on: [api]
+
+  mlflow:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.mlflow
+    image: creditlens-mlflow:local
+    # 5000 is taken by the AirPlay receiver on macOS
+    ports: ["5001:5000"]
+    volumes:
+      - ./mlflow.db:/mlflow/mlflow.db
+      - ./mlruns:/mlflow/mlruns
+      # runs logged from the host store absolute artifact paths; mount them at the same place
+      - ./mlruns:${PWD}/mlruns:ro
