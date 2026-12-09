@@ -1,0 +1,8 @@
+{
+  "t_star": 0.14,
+  "band_low": 0.09,
+  "band_high": 0.19,
+  "c_fn": 5.0,
+  "c_fp": 1.0,
+  "chosen_on": "served PDs (calibration: none), VAL half B"
+}
