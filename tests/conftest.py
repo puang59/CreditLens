@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 from pathlib import Path
 
 import numpy as np
@@ -82,3 +83,16 @@ def holdout() -> pd.DataFrame:
     if not path.exists() or not _have_model():
         pytest.skip(NEEDS_MODEL)
     return pd.read_parquet(path)
+
+
+@pytest.fixture
+def tmp_project(tmp_path, monkeypatch) -> Path:
+    """A throwaway project root (real configs + SQL) so tests never touch the repo's outputs."""
+    import creditlens.config as config
+
+    shutil.copytree(ROOT / "configs", tmp_path / "configs")
+    shutil.copytree(ROOT / "sql", tmp_path / "sql")
+    monkeypatch.setattr(config, "PROJECT_ROOT", tmp_path)
+    config.get_config.cache_clear()
+    yield tmp_path
+    config.get_config.cache_clear()
