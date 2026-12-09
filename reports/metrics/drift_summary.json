@@ -1,0 +1,21 @@
+{
+  "mode": "simulated",
+  "n_reference": 5000,
+  "n_current": 5000,
+  "score_psi": 0.044854308422886506,
+  "decision_mix_reference": {
+    "APPROVE": 0.7808,
+    "REVIEW": 0.1376,
+    "REJECT": 0.0816
+  },
+  "decision_mix_current": {
+    "APPROVE": 0.7212,
+    "REVIEW": 0.171,
+    "REJECT": 0.1078
+  },
+  "features_over_retrain_threshold": [
+    "EXT_SOURCE_2",
+    "NAME_INCOME_TYPE",
+    "AMT_INCOME_TOTAL"
+  ]
+}

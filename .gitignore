@@ -46,3 +46,6 @@ logs/
 .DS_Store
 .idea/
 .vscode/
+
+# Evidently drift report (~5 MB); CI uploads it as a build artifact
+reports/drift_report.html
