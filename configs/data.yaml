@@ -1,0 +1,17 @@
+random_state: 42
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  artifacts: artifacts
+  reports: reports
+  sql: sql
+split: {train: 0.70, val: 0.15, test: 0.15}
+target: TARGET
+id_col: SK_ID_CURR
+kaggle_competition: home-credit-default-risk
+tables:
+  - application_train
+  - bureau
+  - previous_application
+  - installments_payments

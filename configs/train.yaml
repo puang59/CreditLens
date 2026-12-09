@@ -1,0 +1,13 @@
+cv_folds: 5
+optuna_trials: 60
+early_stopping_rounds: 100
+n_api_features: 30
+quality_gate_min_auc: 0.75
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  artifact_root: ./mlruns
+  experiment_name: creditlens
+  registered_model_name: creditlens-lgbm
+  serving_model_name: creditlens-serving
+# Columns dropped after EDA (filled in Phase 2/4)
+drop_cols: []

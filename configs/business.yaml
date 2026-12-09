@@ -1,0 +1,4 @@
+cost_false_negative: 5.0     # approving a defaulter (loses part of the principal)
+cost_false_positive: 1.0     # rejecting a good customer (lost interest margin)
+cost_ratios_for_sensitivity: [2, 5, 10]
+review_band_width: 0.10      # REVIEW zone = [t* - w/2, t* + w/2], clipped to [0,1]

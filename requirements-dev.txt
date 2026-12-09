@@ -1,0 +1,41 @@
+-r requirements.txt
+
+# Data / SQL
+pyarrow==26.0.1
+duckdb==2.0.1
+pandera==0.36.0
+
+# Modelling
+xgboost==3.2.0
+imbalanced-learn==0.14.2
+optuna==5.1.0
+shap==0.51.0
+fairlearn==0.15.0
+mlflow==3.18.0
+
+# Monitoring
+evidently==0.7.23
+
+# UI
+streamlit==1.68.0
+plotly==5.24.1
+requests==2.34.2
+
+# Notebooks / plotting
+jupyter==1.1.1
+nbconvert==7.17.2
+ipykernel==7.4.0
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# Testing / quality
+pytest==9.2.0
+pytest-cov==7.1.0
+httpx==0.29.0
+ruff==0.17.6
+black==26.12.0
+pre-commit==4.7.0
+locust==2.48.0
+
+# Data download
+kaggle==2.2.5

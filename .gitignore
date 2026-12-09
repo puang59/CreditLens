@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.venv/
+venv/
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Secrets
+.env
+.env.*
+*.pem
+kaggle.json
+gcp-key*.json
+
+# Data (never committed)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+
+# Experiment tracking
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Model artifacts (only metadata/threshold/params json are tracked)
+artifacts/*.joblib
+artifacts/*.parquet
+artifacts/*.pkl
+
+# Runtime logs
+logs/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
