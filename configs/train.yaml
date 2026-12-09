@@ -9,5 +9,40 @@ mlflow:
   experiment_name: creditlens
   registered_model_name: creditlens-lgbm
   serving_model_name: creditlens-serving
-# Columns dropped after EDA (filled in Phase 2/4)
-drop_cols: []
+# Columns dropped after EDA (>60% missing AND |effect size| < 0.05), see notebooks/01_eda.ipynb
+drop_cols:
+  - COMMONAREA_AVG
+  - COMMONAREA_MEDI
+  - COMMONAREA_MODE
+  - FONDKAPREMONT_MODE
+  - NONLIVINGAPARTMENTS_AVG
+  - NONLIVINGAPARTMENTS_MEDI
+  - NONLIVINGAPARTMENTS_MODE
+  - YEARS_BUILD_AVG
+  - YEARS_BUILD_MEDI
+  - YEARS_BUILD_MODE
+
+# Baseline model ladder (Phase 5). Tuned params come from artifacts/best_params.json.
+models:
+  logreg: {C: 1.0, class_weight: balanced, max_iter: 2000}
+  rf: {n_estimators: 300, min_samples_leaf: 50, class_weight: balanced_subsample, n_jobs: -1}
+  xgb:
+    n_estimators: 5000
+    learning_rate: 0.05
+    max_depth: 6
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_weight: 5
+    tree_method: hist
+    n_jobs: -1
+  lgbm:
+    n_estimators: 5000
+    learning_rate: 0.05
+    num_leaves: 31
+    min_child_samples: 100
+    colsample_bytree: 0.8
+    subsample: 0.8
+    subsample_freq: 1
+    reg_lambda: 1.0
+    n_jobs: -1
+    verbose: -1
