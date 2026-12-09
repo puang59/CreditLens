@@ -105,6 +105,8 @@ class TrainConfig(BaseModel):
 
     cv_folds: int
     optuna_trials: int
+    optuna_storage: str = "sqlite:///optuna.db"
+    calibration_methods: list[str] = Field(default_factory=lambda: ["isotonic"])
     early_stopping_rounds: int
     n_api_features: int
     quality_gate_min_auc: float

@@ -32,6 +32,7 @@ data/processed/*
 mlruns/
 mlartifacts/
 mlflow.db
+optuna.db
 
 # Model artifacts (only metadata/threshold/params json are tracked)
 artifacts/*.joblib

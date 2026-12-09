@@ -1,5 +1,9 @@
 cv_folds: 5
 optuna_trials: 60
+# Optuna study store, so an interrupted search can resume where it stopped
+optuna_storage: sqlite:///optuna.db
+# Calibrators compared on VAL half B; the lowest Brier score is kept ("none" = raw model)
+calibration_methods: [isotonic, sigmoid, none]
 early_stopping_rounds: 100
 n_api_features: 30
 quality_gate_min_auc: 0.75

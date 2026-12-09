@@ -1,0 +1,16 @@
+{
+  "run_id": "ecadf5e81fba466981af7af90c518f7b",
+  "registered_model": "creditlens-lgbm",
+  "version": 1,
+  "best_iteration": 2085,
+  "val_metrics": {
+    "roc_auc": 0.7852704177006423,
+    "pr_auc": 0.27762994186798434,
+    "gini": 0.5705408354012846,
+    "ks": 0.4289984193538892,
+    "brier": 0.06607859953287273,
+    "log_loss": 0.23774024420511786,
+    "positive_rate": 0.08073537701079651,
+    "mean_pd": 0.07959143505121521
+  }
+}
