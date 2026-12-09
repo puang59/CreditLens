@@ -1,6 +1,6 @@
 PY ?= python
 
-.PHONY: setup download data features train tune evaluate export drift serve ui mlflow-ui lint format test all
+.PHONY: setup download data features train tune tune-resume calibrate threshold explain fairness evaluate export samples drift serve ui mlflow-ui lint format test all
 
 setup:
 	pip install -r requirements-dev.txt && pip install -e . && pre-commit install
@@ -23,11 +23,32 @@ train:
 tune:
 	$(PY) -m creditlens.models.tune
 
+# continue an interrupted Optuna search from the trials already logged in MLflow
+tune-resume:
+	$(PY) -m creditlens.models.tune --resume
+
+calibrate:
+	$(PY) -m creditlens.models.calibrate
+
+threshold:
+	$(PY) -m creditlens.models.threshold
+
+explain:
+	$(PY) -m creditlens.models.explain
+
+fairness:
+	$(PY) -m creditlens.models.fairness
+
+# scores the locked TEST split; refuses to run twice unless you pass --force yourself
 evaluate:
 	$(PY) -m creditlens.models.final_eval
 
 export:
 	$(PY) -m creditlens.models.export
+
+# rebuild artifacts/reference_sample.parquet + quality_holdout.parquet from the Kaggle CSV
+samples:
+	$(PY) -m creditlens.data.samples
 
 drift:
 	$(PY) -m creditlens.monitoring.drift --current simulated
@@ -50,4 +71,4 @@ format:
 test:
 	pytest -q --cov=src/creditlens --cov-report=term-missing
 
-all: data features train tune evaluate export
+all: data features train tune calibrate threshold explain fairness evaluate export
