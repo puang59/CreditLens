@@ -1,0 +1,98 @@
+name: Deploy to Cloud Run
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write   # Workload Identity Federation
+
+# Repository variables (not secrets: none of these are sensitive, and secrets get masked in logs).
+# There is no service-account key anywhere: GitHub's OIDC token is exchanged via Workload Identity
+# Federation, and the provider only trusts this repository's numeric ID.
+env:
+  MODEL_RELEASE_TAG: model-artifacts
+  REGION: ${{ vars.GCP_REGION || 'asia-south1' }}
+  PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+  GAR_REPO: ${{ vars.GAR_REPO }}
+  RUN_SA: ${{ vars.GCP_RUN_SA }}
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Download model artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$MODEL_RELEASE_TAG" --pattern model.joblib --dir artifacts --clobber
+          ls -la artifacts
+
+      - name: Authenticate to Google Cloud (Workload Identity Federation)
+        uses: google-github-actions/auth@v2
+        with:
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SA_EMAIL }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Build and push images
+        run: |
+          gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
+          IMAGE_BASE="$REGION-docker.pkg.dev/$PROJECT_ID/$GAR_REPO"
+          SHA="${{ github.event.workflow_run.head_sha || github.sha }}"
+          docker build -f docker/Dockerfile.api -t "$IMAGE_BASE/creditlens-api:$SHA" .
+          docker build -f docker/Dockerfile.ui  -t "$IMAGE_BASE/creditlens-ui:$SHA" .
+          docker push "$IMAGE_BASE/creditlens-api:$SHA"
+          docker push "$IMAGE_BASE/creditlens-ui:$SHA"
+          echo "IMAGE_BASE=$IMAGE_BASE" >> "$GITHUB_ENV"
+          echo "SHA=$SHA" >> "$GITHUB_ENV"
+
+      # min-instances 0: scales to zero when idle so the service costs nothing without traffic
+      - name: Deploy API
+        run: |
+          gcloud run deploy creditlens-api \
+            --image "$IMAGE_BASE/creditlens-api:$SHA" \
+            --region "$REGION" --allow-unauthenticated --service-account "$RUN_SA" \
+            --memory 1Gi --cpu 1 --min-instances 0 --max-instances 3 --port 8080 \
+            --set-env-vars "LOG_LEVEL=INFO,PREDICTION_LOG_PATH=/tmp/predictions.jsonl"
+          API_URL=$(gcloud run services describe creditlens-api --region "$REGION" --format 'value(status.url)')
+          echo "API_URL=$API_URL" >> "$GITHUB_ENV"
+
+      - name: Deploy UI
+        run: |
+          gcloud run deploy creditlens-ui \
+            --image "$IMAGE_BASE/creditlens-ui:$SHA" \
+            --region "$REGION" --allow-unauthenticated --service-account "$RUN_SA" \
+            --memory 512Mi --cpu 1 --min-instances 0 --max-instances 2 --port 8080 \
+            --set-env-vars "API_URL=$API_URL"
+          UI_URL=$(gcloud run services describe creditlens-ui --region "$REGION" --format 'value(status.url)')
+          gcloud run services update creditlens-api --region "$REGION" \
+            --update-env-vars "^@^CORS_ORIGINS=$UI_URL"
+          echo "UI: $UI_URL" >> "$GITHUB_STEP_SUMMARY"
+          echo "API: $API_URL/docs" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Smoke test
+        run: |
+          curl -fsS "$API_URL/health"
+          python3 - <<'PY'
+          import json, os, urllib.request
+          payload = json.load(open("docs/example_request.json"))
+          req = urllib.request.Request(os.environ["API_URL"] + "/predict", data=json.dumps(payload).encode(),
+                                       headers={"Content-Type": "application/json"})
+          body = json.load(urllib.request.urlopen(req, timeout=60))
+          assert body["decision"] in {"APPROVE", "REVIEW", "REJECT"} and len(body["reasons"]) <= 3, body
+          print(body)
+          PY
