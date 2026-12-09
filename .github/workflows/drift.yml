@@ -34,13 +34,24 @@ jobs:
       - run: |
           pip install -r requirements-dev.txt
           pip install -e . --no-deps
-      - name: Download model artifacts
+      - name: Download the model from the release
         env:
           GH_TOKEN: ${{ github.token }}
+        run: gh release download "$MODEL_RELEASE_TAG" --pattern model.joblib --dir artifacts --clobber
+      - name: Rebuild evaluation samples from Kaggle
+        # Kaggle's rules don't allow republishing the data, so only row IDs live in the repo
+        # (artifacts/sample_ids.csv). Not cached: fork PRs can read the base branch's cache.
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
-          gh release download "$MODEL_RELEASE_TAG" \
-            --pattern model.joblib --pattern quality_holdout.parquet --pattern reference_sample.parquet \
-            --dir artifacts --clobber
+          if [ -z "$KAGGLE_API_TOKEN" ]; then
+            echo "::warning::KAGGLE_API_TOKEN is not set; model-quality tests will be skipped"
+            exit 0
+          fi
+          kaggle competitions download -c home-credit-default-risk -f application_train.csv -p data/raw -q
+          unzip -o -q data/raw/application_train.csv.zip -d data/raw
+          python -m creditlens.data.samples
+          ls -la artifacts
       - name: Run drift report
         id: drift
         run: |

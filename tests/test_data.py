@@ -152,3 +152,25 @@ def test_load_split_reads_only_its_rows(tmp_project, app_df, caplog):
     assert "LOCKED TEST" in caplog.text
     with pytest.raises(ValueError, match="unknown split"):
         load_split_ids("holdout")
+
+
+def test_rebuild_samples_follows_committed_ids(app_df, tmp_path):
+    from creditlens.data.samples import rebuild_samples, save_sample_ids
+
+    ids_path = tmp_path / "ids.csv"
+    save_sample_ids(
+        app_df["SK_ID_CURR"].iloc[[5, 1]], app_df["SK_ID_CURR"].iloc[[9, 3, 7]], ids_path
+    )
+    ids = pd.read_csv(ids_path)
+    cols = ["AMT_INCOME_TOTAL", "DAYS_BIRTH"]
+    reference, holdout = rebuild_samples(app_df, ids, cols, "SK_ID_CURR", "TARGET")
+    assert list(reference.columns) == cols and len(reference) == 2
+    assert list(holdout.columns) == [*cols, "TARGET"]
+    # rows come back in the committed order, with float32 like the ingested data
+    expected = app_df.iloc[[9, 3, 7]]
+    np.testing.assert_allclose(holdout["AMT_INCOME_TOTAL"], expected["AMT_INCOME_TOTAL"], rtol=1e-6)
+    assert holdout["TARGET"].tolist() == expected["TARGET"].tolist()
+    assert reference["AMT_INCOME_TOTAL"].dtype == np.float32
+
+    with pytest.raises(ValueError, match="not in application_train"):
+        rebuild_samples(app_df.iloc[:3], ids, cols, "SK_ID_CURR", "TARGET")

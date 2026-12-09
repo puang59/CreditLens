@@ -128,6 +128,12 @@ def main() -> dict:  # pragma: no cover - orchestration (trains, scores TEST, wr
     from sklearn.model_selection import train_test_split
 
     from creditlens.config import get_config
+    from creditlens.data.samples import (
+        HOLDOUT_FILE,
+        REFERENCE_FILE,
+        SAMPLE_IDS_FILE,
+        save_sample_ids,
+    )
     from creditlens.features.preprocessing import build_full_pipeline, infer_columns
     from creditlens.models.calibrate import (
         calibrate_pipeline,
@@ -242,14 +248,17 @@ def main() -> dict:  # pragma: no cover - orchestration (trains, scores TEST, wr
     version = f"{name}:{info.registered_model_version}"
 
     joblib.dump(serving, art / "model.joblib", compress=3)
-    X_tr[cols].sample(n=REFERENCE_ROWS, random_state=rs).reset_index(drop=True).to_parquet(
-        art / "reference_sample.parquet", index=False
-    )
+    reference = X_tr.sample(n=REFERENCE_ROWS, random_state=rs)
+    reference[cols].reset_index(drop=True).to_parquet(art / REFERENCE_FILE, index=False)
     hold_idx, _ = train_test_split(
         np.arange(len(y_te)), train_size=HOLDOUT_ROWS, stratify=y_te, random_state=rs
     )
-    holdout = X_te.iloc[hold_idx][cols].assign(TARGET=y_te.iloc[hold_idx].to_numpy())
-    holdout.reset_index(drop=True).to_parquet(art / "quality_holdout.parquet", index=False)
+    holdout = X_te.iloc[hold_idx]
+    holdout[cols].assign(TARGET=y_te.iloc[hold_idx].to_numpy()).reset_index(drop=True).to_parquet(
+        art / HOLDOUT_FILE, index=False
+    )
+    # Only the IDs go into git; the rows are rebuilt from Kaggle (creditlens.data.samples)
+    save_sample_ids(reference[cfg.data.id_col], holdout[cfg.data.id_col], art / SAMPLE_IDS_FILE)
 
     metadata = {
         "model_version": version,
