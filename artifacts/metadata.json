@@ -1,0 +1,492 @@
+{
+  "model_version": "creditlens-serving:1",
+  "trained_at": "2026-12-09T05:36:59+00:00",
+  "git_sha": "db1abe0",
+  "input_schema": [
+    {
+      "name": "EXT_SOURCE_1",
+      "nullable": true,
+      "type": "number",
+      "min": 0.014568132348358631,
+      "max": 0.9626927971839905,
+      "p01": 0.08359681069850922,
+      "median": 0.5060763359069824,
+      "p99": 0.8895633220672607,
+      "missing_rate": 0.5638826688470365
+    },
+    {
+      "name": "EXT_SOURCE_2",
+      "nullable": true,
+      "type": "number",
+      "min": 8.173616805606798e-08,
+      "max": 0.8549996614456177,
+      "p01": 0.029039481654763222,
+      "median": 0.5659318566322327,
+      "p99": 0.7827702760696411,
+      "missing_rate": 0.0020719707879992937
+    },
+    {
+      "name": "EXT_SOURCE_3",
+      "nullable": true,
+      "type": "number",
+      "min": 0.0005272652488201857,
+      "max": 0.8960095643997192,
+      "p01": 0.06423703581094742,
+      "median": 0.5352762341499329,
+      "p99": 0.8337870240211487,
+      "missing_rate": 0.1982680925789997
+    },
+    {
+      "name": "AMT_ANNUITY",
+      "nullable": true,
+      "type": "number",
+      "min": 1980.0,
+      "max": 225000.0,
+      "p01": 6201.0,
+      "median": 24885.0,
+      "p99": 70263.0,
+      "missing_rate": 4.181106971299023e-05
+    },
+    {
+      "name": "AMT_CREDIT",
+      "nullable": false,
+      "type": "number",
+      "min": 45000.0,
+      "max": 4050000.0,
+      "p01": 76410.0,
+      "median": 512446.5,
+      "p99": 1837815.1200000006,
+      "missing_rate": 0.0
+    },
+    {
+      "name": "AMT_GOODS_PRICE",
+      "nullable": true,
+      "type": "number",
+      "min": 40500.0,
+      "max": 4050000.0,
+      "p01": 67500.0,
+      "median": 450000.0,
+      "p99": 1800000.0,
+      "missing_rate": 0.0009570089289862209
+    },
+    {
+      "name": "NAME_EDUCATION_TYPE",
+      "nullable": false,
+      "type": "category",
+      "categories": [
+        "Secondary / secondary special",
+        "Higher education",
+        "Incomplete higher",
+        "Lower secondary",
+        "Academic degree"
+      ]
+    },
+    {
+      "name": "NAME_FAMILY_STATUS",
+      "nullable": false,
+      "type": "category",
+      "categories": [
+        "Married",
+        "Single / not married",
+        "Civil marriage",
+        "Separated",
+        "Widow",
+        "Unknown"
+      ]
+    },
+    {
+      "name": "DAYS_ID_PUBLISH",
+      "nullable": false,
+      "type": "integer",
+      "min": -7197.0,
+      "max": 0.0,
+      "p01": -5444.469999999999,
+      "median": -3257.0,
+      "p99": -61.0,
+      "missing_rate": 0.0
+    },
+    {
+      "name": "ORGANIZATION_TYPE",
+      "nullable": false,
+      "type": "category",
+      "categories": [
+        "Business Entity Type 3",
+        "XNA",
+        "Self-employed",
+        "Other",
+        "Medicine",
+        "Business Entity Type 2",
+        "Government",
+        "School",
+        "Trade: type 7",
+        "Kindergarten",
+        "Construction",
+        "Business Entity Type 1",
+        "Transport: type 4",
+        "Trade: type 3",
+        "Industry: type 9",
+        "Security",
+        "Industry: type 3",
+        "Housing",
+        "Industry: type 11",
+        "Military",
+        "Bank",
+        "Agriculture",
+        "Police",
+        "Transport: type 2",
+        "Postal",
+        "Security Ministries",
+        "Trade: type 2",
+        "Restaurant",
+        "Services",
+        "University",
+        "Industry: type 7",
+        "Transport: type 3",
+        "Industry: type 1",
+        "Electricity",
+        "Hotel",
+        "Industry: type 4",
+        "Industry: type 5",
+        "Trade: type 6",
+        "Emergency",
+        "Insurance",
+        "Telecom",
+        "Industry: type 2",
+        "Advertising",
+        "Culture",
+        "Realtor",
+        "Trade: type 1",
+        "Industry: type 12",
+        "Mobile",
+        "Legal Services",
+        "Cleaning",
+        "Transport: type 1",
+        "Industry: type 10",
+        "Industry: type 6",
+        "Religion",
+        "Industry: type 13",
+        "Trade: type 4",
+        "Trade: type 5",
+        "Industry: type 8"
+      ]
+    },
+    {
+      "name": "OWN_CAR_AGE",
+      "nullable": true,
+      "type": "integer",
+      "min": 0.0,
+      "max": 91.0,
+      "p01": 0.0,
+      "median": 9.0,
+      "p99": 64.0,
+      "missing_rate": 0.6600156094660262
+    },
+    {
+      "name": "DAYS_EMPLOYED",
+      "nullable": false,
+      "type": "integer",
+      "min": -17912.0,
+      "max": 365243.0,
+      "p01": -10894.41,
+      "median": -1211.0,
+      "p99": 365243.0,
+      "missing_rate": 0.0
+    },
+    {
+      "name": "DAYS_BIRTH",
+      "nullable": false,
+      "type": "integer",
+      "min": -25229.0,
+      "max": -7489.0,
+      "p01": -24421.0,
+      "median": -15739.5,
+      "p99": -8261.0,
+      "missing_rate": 0.0
+    },
+    {
+      "name": "OCCUPATION_TYPE",
+      "nullable": true,
+      "type": "category",
+      "categories": [
+        "Laborers",
+        "Sales staff",
+        "Core staff",
+        "Managers",
+        "Drivers",
+        "High skill tech staff",
+        "Accountants",
+        "Medicine staff",
+        "Security staff",
+        "Cooking staff",
+        "Cleaning staff",
+        "Private service staff",
+        "Low-skill Laborers",
+        "Waiters/barmen staff",
+        "Secretaries",
+        "Realty agents",
+        "HR staff",
+        "IT staff"
+      ]
+    },
+    {
+      "name": "FLAG_OWN_CAR",
+      "nullable": false,
+      "type": "category",
+      "categories": [
+        "N",
+        "Y"
+      ]
+    },
+    {
+      "name": "REGION_POPULATION_RELATIVE",
+      "nullable": false,
+      "type": "number",
+      "min": 0.0002899999963119626,
+      "max": 0.07250799983739853,
+      "p01": 0.002133999951183796,
+      "median": 0.018850000575184822,
+      "p99": 0.07250799983739853,
+      "missing_rate": 0.0
+    },
+    {
+      "name": "FLAG_DOCUMENT_3",
+      "nullable": false,
+      "type": "integer",
+      "min": 0.0,
+      "max": 1.0,
+      "p01": 0.0,
+      "median": 1.0,
+      "p99": 1.0,
+      "missing_rate": 0.0
+    },
+    {
+      "name": "AMT_INCOME_TOTAL",
+      "nullable": false,
+      "type": "number",
+      "min": 26100.0,
+      "max": 117000000.0,
+      "p01": 45000.0,
+      "median": 147600.0,
+      "p99": 472500.0,
+      "missing_rate": 0.0
+    },
+    {
+      "name": "FLAG_WORK_PHONE",
+      "nullable": false,
+      "type": "integer",
+      "min": 0.0,
+      "max": 1.0,
+      "p01": 0.0,
+      "median": 0.0,
+      "p99": 1.0,
+      "missing_rate": 0.0
+    },
+    {
+      "name": "DAYS_LAST_PHONE_CHANGE",
+      "nullable": false,
+      "type": "integer",
+      "min": -4173.0,
+      "max": 0.0,
+      "p01": -3147.0,
+      "median": -757.0,
+      "p99": 0.0,
+      "missing_rate": 0.0
+    },
+    {
+      "name": "REGION_RATING_CLIENT_W_CITY",
+      "nullable": false,
+      "type": "integer",
+      "min": 1.0,
+      "max": 3.0,
+      "p01": 1.0,
+      "median": 2.0,
+      "p99": 3.0,
+      "missing_rate": 0.0
+    },
+    {
+      "name": "NAME_INCOME_TYPE",
+      "nullable": false,
+      "type": "category",
+      "categories": [
+        "Working",
+        "Commercial associate",
+        "Pensioner",
+        "State servant",
+        "Student",
+        "Unemployed",
+        "Businessman",
+        "Maternity leave"
+      ]
+    },
+    {
+      "name": "WEEKDAY_APPR_PROCESS_START",
+      "nullable": false,
+      "type": "category",
+      "categories": [
+        "TUESDAY",
+        "WEDNESDAY",
+        "THURSDAY",
+        "MONDAY",
+        "FRIDAY",
+        "SATURDAY",
+        "SUNDAY"
+      ]
+    },
+    {
+      "name": "AMT_REQ_CREDIT_BUREAU_QRT",
+      "nullable": true,
+      "type": "integer",
+      "min": 0.0,
+      "max": 261.0,
+      "p01": 0.0,
+      "median": 0.0,
+      "p99": 2.0,
+      "missing_rate": 0.13569085824189098
+    },
+    {
+      "name": "DAYS_REGISTRATION",
+      "nullable": false,
+      "type": "number",
+      "min": -24672.0,
+      "max": 0.0,
+      "p01": -13882.0,
+      "median": -4503.0,
+      "p99": -50.0,
+      "missing_rate": 0.0
+    },
+    {
+      "name": "HOUR_APPR_PROCESS_START",
+      "nullable": false,
+      "type": "integer",
+      "min": 0.0,
+      "max": 23.0,
+      "p01": 4.0,
+      "median": 12.0,
+      "p99": 19.0,
+      "missing_rate": 0.0
+    },
+    {
+      "name": "FLAG_PHONE",
+      "nullable": false,
+      "type": "integer",
+      "min": 0.0,
+      "max": 1.0,
+      "p01": 0.0,
+      "median": 0.0,
+      "p99": 1.0,
+      "missing_rate": 0.0
+    },
+    {
+      "name": "REG_CITY_NOT_LIVE_CITY",
+      "nullable": false,
+      "type": "integer",
+      "min": 0.0,
+      "max": 1.0,
+      "p01": 0.0,
+      "median": 0.0,
+      "p99": 1.0,
+      "missing_rate": 0.0
+    },
+    {
+      "name": "DEF_60_CNT_SOCIAL_CIRCLE",
+      "nullable": true,
+      "type": "integer",
+      "min": 0.0,
+      "max": 7.0,
+      "p01": 0.0,
+      "median": 0.0,
+      "p99": 2.0,
+      "missing_rate": 0.003330948553801555
+    },
+    {
+      "name": "WALLSMATERIAL_MODE",
+      "nullable": true,
+      "type": "category",
+      "categories": [
+        "Panel",
+        "Stone, brick",
+        "Block",
+        "Wooden",
+        "Mixed",
+        "Monolithic",
+        "Others"
+      ]
+    }
+  ],
+  "numeric_features": [
+    "EXT_SOURCE_1",
+    "EXT_SOURCE_2",
+    "EXT_SOURCE_3",
+    "AMT_ANNUITY",
+    "AMT_CREDIT",
+    "AMT_GOODS_PRICE",
+    "DAYS_ID_PUBLISH",
+    "OWN_CAR_AGE",
+    "DAYS_EMPLOYED",
+    "DAYS_BIRTH",
+    "REGION_POPULATION_RELATIVE",
+    "FLAG_DOCUMENT_3",
+    "AMT_INCOME_TOTAL",
+    "FLAG_WORK_PHONE",
+    "DAYS_LAST_PHONE_CHANGE",
+    "REGION_RATING_CLIENT_W_CITY",
+    "AMT_REQ_CREDIT_BUREAU_QRT",
+    "DAYS_REGISTRATION",
+    "HOUR_APPR_PROCESS_START",
+    "FLAG_PHONE",
+    "REG_CITY_NOT_LIVE_CITY",
+    "DEF_60_CNT_SOCIAL_CIRCLE"
+  ],
+  "categorical_features": [
+    "NAME_EDUCATION_TYPE",
+    "NAME_FAMILY_STATUS",
+    "ORGANIZATION_TYPE",
+    "OCCUPATION_TYPE",
+    "FLAG_OWN_CAR",
+    "NAME_INCOME_TYPE",
+    "WEEKDAY_APPR_PROCESS_START",
+    "WALLSMATERIAL_MODE"
+  ],
+  "threshold": 0.16,
+  "band": [
+    0.11,
+    0.21
+  ],
+  "costs": {
+    "c_fn": 5.0,
+    "c_fp": 1.0
+  },
+  "test_metrics": {
+    "roc_auc": 0.7722437484346975,
+    "pr_auc": 0.2677047490570409,
+    "gini": 0.5444874968693949,
+    "ks": 0.40714028857117573,
+    "brier": 0.0667674879752437,
+    "log_loss": 0.2415056825462498,
+    "positive_rate": 0.08073362672621241,
+    "mean_pd": 0.07992622073910889,
+    "ci_95": {
+      "roc_auc": {
+        "point": 0.7722437484346975,
+        "lower": 0.764483949375325,
+        "upper": 0.7794903482749664
+      },
+      "pr_auc": {
+        "point": 0.2677047490570409,
+        "lower": 0.255360916188374,
+        "upper": 0.28210917674428715
+      },
+      "ks": {
+        "point": 0.40714028857117573,
+        "lower": 0.3944457816502116,
+        "upper": 0.4241752970736217
+      }
+    }
+  },
+  "serving_tradeoff": {
+    "full_model_auc": 0.7847033349103621,
+    "serving_model_auc": 0.7722437484346975,
+    "auc_drop": 0.012459586475664697
+  },
+  "explainer": "lightgbm pred_contrib (TreeSHAP, log-odds of the uncalibrated booster)"
+}

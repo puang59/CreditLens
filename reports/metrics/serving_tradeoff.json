@@ -1,0 +1,73 @@
+{
+  "n_serving_features": 30,
+  "serving_features": [
+    "EXT_SOURCE_1",
+    "EXT_SOURCE_2",
+    "EXT_SOURCE_3",
+    "AMT_ANNUITY",
+    "AMT_CREDIT",
+    "AMT_GOODS_PRICE",
+    "NAME_EDUCATION_TYPE",
+    "NAME_FAMILY_STATUS",
+    "DAYS_ID_PUBLISH",
+    "ORGANIZATION_TYPE",
+    "OWN_CAR_AGE",
+    "DAYS_EMPLOYED",
+    "DAYS_BIRTH",
+    "OCCUPATION_TYPE",
+    "FLAG_OWN_CAR",
+    "REGION_POPULATION_RELATIVE",
+    "FLAG_DOCUMENT_3",
+    "AMT_INCOME_TOTAL",
+    "FLAG_WORK_PHONE",
+    "DAYS_LAST_PHONE_CHANGE",
+    "REGION_RATING_CLIENT_W_CITY",
+    "NAME_INCOME_TYPE",
+    "WEEKDAY_APPR_PROCESS_START",
+    "AMT_REQ_CREDIT_BUREAU_QRT",
+    "DAYS_REGISTRATION",
+    "HOUR_APPR_PROCESS_START",
+    "FLAG_PHONE",
+    "REG_CITY_NOT_LIVE_CITY",
+    "DEF_60_CNT_SOCIAL_CIRCLE",
+    "WALLSMATERIAL_MODE"
+  ],
+  "full_model": {
+    "roc_auc": 0.7847033349103621,
+    "pr_auc": 0.28514958370580057,
+    "ks": 0.43005518401472975,
+    "brier": 0.06584259798650578
+  },
+  "serving_model": {
+    "roc_auc": 0.7722437484346975,
+    "pr_auc": 0.2677047490570409,
+    "ks": 0.40714028857117573,
+    "brier": 0.0667674879752437
+  },
+  "serving_ci_95": {
+    "roc_auc": {
+      "point": 0.7722437484346975,
+      "lower": 0.764483949375325,
+      "upper": 0.7794903482749664
+    },
+    "pr_auc": {
+      "point": 0.2677047490570409,
+      "lower": 0.255360916188374,
+      "upper": 0.28210917674428715
+    },
+    "ks": {
+      "point": 0.40714028857117573,
+      "lower": 0.3944457816502116,
+      "upper": 0.4241752970736217
+    }
+  },
+  "auc_drop": 0.012459586475664697,
+  "serving_threshold": {
+    "t_star": 0.16,
+    "band_low": 0.11,
+    "band_high": 0.21,
+    "c_fn": 5.0,
+    "c_fp": 1.0
+  },
+  "serving_best_iteration": 1924
+}
