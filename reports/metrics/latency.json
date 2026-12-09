@@ -1,0 +1,27 @@
+{
+  "endpoint": "POST /predict",
+  "users": 20,
+  "requests": 7422,
+  "failures": 0,
+  "rps": 123.9,
+  "p50_ms": 27,
+  "p95_ms": 68,
+  "p99_ms": 91,
+  "mean_ms": 31.4,
+  "max_ms": 132.9,
+  "uvicorn_workers": 1,
+  "duration_s": 60,
+  "target_p95_ms": 100,
+  "machine": "arm64 laptop, 10 cores; locust on the same machine",
+  "with_2_workers": {
+    "rps": 134.2,
+    "p50_ms": 16,
+    "p95_ms": 35,
+    "p99_ms": 50,
+    "failures": 0
+  },
+  "single_request_in_process_ms": {
+    "p50": 9.6,
+    "p95": 10.1
+  }
+}
