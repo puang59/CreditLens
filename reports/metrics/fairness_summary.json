@@ -1,0 +1,18 @@
+{
+  "evaluated_on": "VAL half B",
+  "auc_with_gender": 0.7812715398433621,
+  "auc_without_gender": 0.7805977425116897,
+  "disparate_impact_with_gender": {
+    "CODE_GENDER": 0.8106968750309971,
+    "age_bucket": 0.549415769959067
+  },
+  "disparate_impact_without_gender": {
+    "CODE_GENDER": 0.8761572052401747,
+    "age_bucket": 0.5570359125817214
+  },
+  "flag_threshold": 0.8,
+  "flags": {
+    "CODE_GENDER": false,
+    "age_bucket": true
+  }
+}

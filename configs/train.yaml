@@ -50,3 +50,7 @@ models:
     reg_lambda: 1.0
     n_jobs: -1
     verbose: -1
+# Raw columns never offered to the serving model. CODE_GENDER is a protected attribute: dropping it
+# costs 0.0007 VAL AUC and lifts the female/male approval ratio from 0.81 to 0.88
+# (reports/metrics/fairness_summary.json).
+serving_exclude_cols: [CODE_GENDER]

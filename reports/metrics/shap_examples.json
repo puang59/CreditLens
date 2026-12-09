@@ -1,0 +1,56 @@
+{
+  "max_abs_diff_shap_vs_native": 0.0,
+  "examples": {
+    "low": {
+      "pd": 0.008002035683746776,
+      "reasons": [
+        {
+          "feature": "bureau_total_credit",
+          "impact": 0.0985
+        },
+        {
+          "feature": "REGION_POPULATION_RELATIVE",
+          "impact": 0.0869
+        },
+        {
+          "feature": "AMT_ANNUITY",
+          "impact": 0.063
+        }
+      ]
+    },
+    "mid": {
+      "pd": 0.04784888608747686,
+      "reasons": [
+        {
+          "feature": "EXT_SOURCE_MEAN",
+          "impact": 0.2481
+        },
+        {
+          "feature": "REG_CITY_NOT_LIVE_CITY",
+          "impact": 0.1179
+        },
+        {
+          "feature": "NAME_FAMILY_STATUS=Separated",
+          "impact": 0.1057
+        }
+      ]
+    },
+    "high": {
+      "pd": 0.3882078474535968,
+      "reasons": [
+        {
+          "feature": "EXT_SOURCE_MEAN",
+          "impact": 0.5479
+        },
+        {
+          "feature": "inst_avg_days_late_last12",
+          "impact": 0.3042
+        },
+        {
+          "feature": "DAYS_ID_PUBLISH",
+          "impact": 0.244
+        }
+      ]
+    }
+  }
+}
